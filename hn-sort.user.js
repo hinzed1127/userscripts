@@ -5,15 +5,16 @@
 // @description  Add a sort toggle to HN's header to sort front page by Most Comments
 // @author       Dan Hinze
 // @match        https://news.ycombinator.com/news
+// @match        https://news.ycombinator.com/
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
 
 (function () {
-  'use strict';
+  ("use strict");
 
   function main() {
-    const tbody = document.querySelector('#bigbox table tbody');
+    const tbody = document.querySelector("#bigbox table tbody");
     if (!tbody) return;
 
     const stories = stashStories(tbody);
@@ -29,16 +30,17 @@
 
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
-      if (!row.classList.contains('athing')) continue;
+      if (!row.classList.contains("athing")) continue;
 
       const subtextRow = rows[i + 1] || null;
       const spacerRow = rows[i + 2] || null;
 
       const commentLink = subtextRow
-        ? subtextRow.querySelector('.subtext a:last-child')
+        ? Array.from(subtextRow.querySelectorAll("a")).find(
+            a => a.href.includes("item?id=") && a.textContent.includes("comment"),
+          )
         : null;
-      const commentText = commentLink ? commentLink.textContent.trim() : '';
-      const commentCount = parseInt(commentText, 10) || 0;
+      const commentCount = commentLink ? parseInt(commentLink.textContent, 10) || 0 : 0;
 
       stories.push({ athing: row, subtext: subtextRow, spacer: spacerRow, commentCount });
     }
@@ -54,9 +56,7 @@
       if (spacer) spacer.remove();
     });
 
-    const moreRow = tbody.querySelector('.morespace') ||
-      tbody.querySelector('a.morelink')?.closest('tr') ||
-      null;
+    const moreRow = tbody.querySelector(".morespace") || tbody.querySelector("a.morelink")?.closest("tr") || null;
 
     stories.forEach(({ athing, subtext, spacer }) => {
       if (athing) tbody.insertBefore(athing, moreRow);
@@ -67,66 +67,67 @@
 
   // Applies the named sort to the stories array and re-renders
   function applySort(tbody, stories, sort) {
-    const ordered = sort === 'comments'
-      ? [...stories].sort((a, b) => b.commentCount - a.commentCount)
-      : [...stories];
+    const ordered = sort === "comments" ? [...stories].sort((a, b) => b.commentCount - a.commentCount) : [...stories];
     renderStories(tbody, ordered);
   }
 
   function injectSortToggle(tbody, stories) {
-    const navTd = document.querySelector('.pagetop a[href*="login"]')?.closest('td');
+    const navTd = document.querySelector('.pagetop a[href*="log"]')?.closest("td");
     if (!navTd) return;
 
-    const headerTr = navTd.closest('tr');
+    const headerTr = navTd.closest("tr");
     if (!headerTr) return;
 
-    const td = document.createElement('td');
-    td.style.cssText = 'text-align: right; padding-right: 8px; white-space: nowrap;';
+    const label = document.createElement("span");
+    label.style.cssText = "font: 10pt verdana; color: rgba(255,255,255,0.7);";
+    label.textContent = "Sort: ";
 
-    const label = document.createElement('span');
-    label.style.cssText = 'font: 10pt verdana; color: rgba(255,255,255,0.7);';
-    label.textContent = 'Sort: ';
+    const defaultLink = document.createElement("a");
+    defaultLink.href = "#";
+    defaultLink.textContent = "Default";
+    defaultLink.dataset.sort = "default";
 
-    const defaultLink = document.createElement('a');
-    defaultLink.href = '#';
-    defaultLink.textContent = 'Default';
-    defaultLink.dataset.sort = 'default';
+    const sep = document.createElement("span");
+    sep.style.cssText = "font: 10pt verdana; color: rgba(255,255,255,0.5);";
+    sep.textContent = " · ";
 
-    const sep = document.createElement('span');
-    sep.style.cssText = 'font: 10pt verdana; color: rgba(255,255,255,0.5);';
-    sep.textContent = ' · ';
+    const commentsLink = document.createElement("a");
+    commentsLink.href = "#";
+    commentsLink.textContent = "Most Comments";
+    commentsLink.dataset.sort = "comments";
 
-    const commentsLink = document.createElement('a');
-    commentsLink.href = '#';
-    commentsLink.textContent = 'Most Comments';
-    commentsLink.dataset.sort = 'comments';
-
+    const td = document.createElement("td");
+    td.colSpan = 100;
+    td.style.cssText = "padding: 8px 0px 2px; background: #e85d00;";
     td.appendChild(label);
     td.appendChild(defaultLink);
     td.appendChild(sep);
     td.appendChild(commentsLink);
-    headerTr.appendChild(td);
+
+    const sortRow = document.createElement("tr");
+    sortRow.appendChild(td);
+    headerTr.insertAdjacentElement("afterend", sortRow);
 
     function styleLinks(activeSort) {
       [defaultLink, commentsLink].forEach(link => {
         const isActive = link.dataset.sort === activeSort;
         link.style.cssText = isActive
-          ? 'font: 10pt verdana; color: white; text-decoration: none;'
-          : 'font: 10pt verdana; color: rgba(255,255,255,0.6); text-decoration: underline; cursor: pointer;';
+          ? "font: 10pt verdana; color: white; text-decoration: none;"
+          : "font: 10pt verdana; color: rgba(255,255,255,0.6); text-decoration: underline; cursor: pointer;";
       });
     }
 
-    const savedSort = localStorage.getItem('hn-sort') || 'default';
+    const savedSort = localStorage.getItem("hn-sort") || "default";
     styleLinks(savedSort);
-    if (savedSort !== 'default') {
+    if (savedSort !== "default") {
       applySort(tbody, stories, savedSort);
     }
 
     [defaultLink, commentsLink].forEach(link => {
-      link.addEventListener('click', e => {
+      link.addEventListener("click", e => {
         e.preventDefault();
         const sort = link.dataset.sort;
-        localStorage.setItem('hn-sort', sort);
+        localStorage.setItem("hn-sort", sort);
         styleLinks(sort);
         applySort(tbody, stories, sort);
       });

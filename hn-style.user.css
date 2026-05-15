@@ -5,14 +5,17 @@
 @description  Centered layout, better typography, dark mode, comment pill
 @author       Dan Hinze
 @homepageURL  https://github.com/hinzed1127/userStyles
-@match        https://news.ycombinator.com/*
+@updateURL    http://localhost:8000/hn-style.user.css
 ==/UserStyle== */
 
 @-moz-document domain("news.ycombinator.com") {
-
   /* ── Layout ── */
   body {
-    font-family: system-ui, -apple-system, sans-serif !important;
+    font-family:
+      system-ui,
+      -apple-system,
+      sans-serif !important;
+    background: #555;
   }
 
   #hnmain {
@@ -48,7 +51,7 @@
 
   /* Spacer rows between stories */
   .itemlist tr[style*="height: 5px"],
-  .itemlist tr[height='5'] {
+  .itemlist tr[height="5"] {
     height: 14px !important;
   }
 
@@ -58,18 +61,18 @@
   }
 
   /* Header: slightly more breathing room */
-  td[bgcolor='#ff6600'] {
+  td[bgcolor="#ff6600"] {
     padding: 6px 8px !important;
   }
 
   /* ── Header ── */
-  td[bgcolor='#ff6600'],
-  td[bgcolor='#ff6600'] table td {
+  td[bgcolor="#ff6600"],
+  td[bgcolor="#ff6600"] table td {
     background: #e85d00 !important;
   }
 
   .hnname a,
-  td[bgcolor='#ff6600'] a {
+  td[bgcolor="#ff6600"] a {
     color: white !important;
     text-decoration: none !important;
   }
@@ -120,12 +123,12 @@
       border-bottom-color: #2a2a2a !important;
     }
 
-    td[bgcolor='#ff6600'],
-    td[bgcolor='#ff6600'] table td {
+    td[bgcolor="#ff6600"],
+    td[bgcolor="#ff6600"] table td {
       background: #b84700 !important;
     }
 
-    td[bgcolor='#ff6600'] a {
+    td[bgcolor="#ff6600"] a {
       color: rgba(255, 255, 255, 0.75) !important;
     }
 
@@ -134,5 +137,4 @@
       background: rgba(224, 112, 48, 0.12) !important;
     }
   }
-
 }
