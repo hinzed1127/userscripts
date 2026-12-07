@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hacker News — Refined
 // @namespace    https://github.com/hinzed1127/userStyles
-// @version      1.1.0
+// @version      1.1.1
 // @description  Centered layout, better typography, dark mode, comment pill
 // @author       Dan Hinze
 // @homepageURL  https://github.com/hinzed1127/userStyles
@@ -87,7 +87,7 @@
   }
 
   /* ── Comment count pill ── */
-  .subtext a:last-child {
+  .subline > a[href^="item?id="] {
     color: #e85d00 !important;
     font-weight: 600 !important;
     background: rgba(232, 93, 0, 0.08) !important;
@@ -141,7 +141,7 @@
       color: rgba(255, 255, 255, 0.75) !important;
     }
 
-    .subtext a:last-child {
+    .subline > a[href^="item?id="] {
       color: #e07030 !important;
       background: rgba(224, 112, 48, 0.12) !important;
     }
