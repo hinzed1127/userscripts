@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hacker News — Refined
 // @namespace    https://github.com/hinzed1127/userStyles
-// @version      1.1.1
+// @version      1.1.2
 // @description  Centered layout, better typography, dark mode, comment pill
 // @author       Dan Hinze
 // @homepageURL  https://github.com/hinzed1127/userStyles
@@ -35,7 +35,7 @@
   }
 
   /* ── Typography ── */
-  .titlelink {
+  .titleline > a {
     font-size: 14px !important;
     font-weight: 500 !important;
     color: #1a1a1a !important;
@@ -59,8 +59,7 @@
   /* ── Spacing ── */
 
   /* Spacer rows between stories */
-  .itemlist tr[style*="height: 5px"],
-  .itemlist tr[height="5"] {
+  tr.spacer {
     height: 14px !important;
   }
 
@@ -100,17 +99,16 @@
   @media (prefers-color-scheme: dark) {
     body,
     td,
-    .itemlist {
+    #hnmain {
       background: #1c1c1c !important;
       color: #d4d4d4 !important;
     }
 
-    .titlelink {
+    .titleline > a {
       color: #d4d4d4 !important;
     }
 
-    a:visited .titlelink,
-    .titlelink:visited {
+    .titleline > a:visited {
       color: #888 !important;
     }
 
