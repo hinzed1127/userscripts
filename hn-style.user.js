@@ -1,14 +1,23 @@
-/* ==UserStyle==
-@name         Hacker News — Refined
-@namespace    https://github.com/hinzed1127/userStyles
-@version      1.0.0
-@description  Centered layout, better typography, dark mode, comment pill
-@author       Dan Hinze
-@homepageURL  https://github.com/hinzed1127/userStyles
-@updateURL    http://localhost:8000/hn-style.user.css
-==/UserStyle== */
+// ==UserScript==
+// @name         Hacker News — Refined
+// @namespace    https://github.com/hinzed1127/userStyles
+// @version      1.1.0
+// @description  Centered layout, better typography, dark mode, comment pill
+// @author       Dan Hinze
+// @homepageURL  https://github.com/hinzed1127/userStyles
+// @match        https://news.ycombinator.com/*
+// @grant        none
+// @run-at       document-start
+// @noframes
+// ==/UserScript==
 
-@-moz-document domain("news.ycombinator.com") {
+// Injects the stylesheet as a <style> tag. Runs at document-start so the page
+// never paints unstyled. At that point even <html> may not exist yet, so wait
+// for it before attaching.
+(function () {
+  "use strict";
+
+  const css = `
   /* ── Layout ── */
   body {
     font-family:
@@ -137,4 +146,22 @@
       background: rgba(224, 112, 48, 0.12) !important;
     }
   }
-}
+`;
+
+  const style = document.createElement("style");
+  style.id = "hn-refined-styles";
+  style.textContent = css;
+
+  function attach() {
+    if (!document.documentElement) return false;
+    document.documentElement.appendChild(style);
+    return true;
+  }
+
+  if (!attach()) {
+    const observer = new MutationObserver(() => {
+      if (attach()) observer.disconnect();
+    });
+    observer.observe(document, { childList: true });
+  }
+})();
