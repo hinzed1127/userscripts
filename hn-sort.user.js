@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         HN Sort Toggle
-// @namespace    https://github.com/hinzed1127/userStyles
+// @namespace    https://github.com/hinzed1127/userscripts
 // @version      1.0.0
 // @description  Add a sort toggle to HN's header to sort front page by Most Comments
 // @author       Dan Hinze

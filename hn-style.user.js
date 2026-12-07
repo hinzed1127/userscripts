@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Hacker News — Refined
-// @namespace    https://github.com/hinzed1127/userStyles
+// @namespace    https://github.com/hinzed1127/userscripts
 // @version      1.1.2
 // @description  Centered layout, better typography, dark mode, comment pill
 // @author       Dan Hinze
-// @homepageURL  https://github.com/hinzed1127/userStyles
+// @homepageURL  https://github.com/hinzed1127/userscripts
 // @match        https://news.ycombinator.com/*
 // @grant        none
 // @run-at       document-start
